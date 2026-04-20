@@ -1,0 +1,57 @@
+{
+  "spec": {
+    "layout": {
+      "type": "stack",
+      "props": { "gap": "lg", "padding": "lg" },
+      "children": [
+        {
+          "type": "row",
+          "props": { "justify": "between", "align": "center", "gap": "md" },
+          "children": [
+            { "type": "heading", "props": { "text": "Habit Tracker", "level": 2 } },
+            {
+              "type": "button",
+              "props": { "label": "+ New habit", "variant": "primary" },
+              "events": { "click": { "action": "agent-message", "message": "user wants to add a new habit" } }
+            }
+          ]
+        },
+        {
+          "type": "key-value",
+          "props": {
+            "entries": [
+              { "key": "Week", "value": "$bindings.weekLabel" },
+              { "key": "Total check-ins this week", "value": "$bindings.weekTotal" },
+              { "key": "Longest current streak", "value": "$bindings.longestStreak" }
+            ]
+          }
+        },
+        { "type": "divider", "props": {} },
+        {
+          "type": "table",
+          "props": {
+            "rows": "$bindings.habitRows",
+            "columns": [
+              { "key": "name", "label": "Habit" },
+              { "key": "day0", "label": "$bindings.day0" },
+              { "key": "day1", "label": "$bindings.day1" },
+              { "key": "day2", "label": "$bindings.day2" },
+              { "key": "day3", "label": "$bindings.day3" },
+              { "key": "day4", "label": "$bindings.day4" },
+              { "key": "day5", "label": "$bindings.day5" },
+              { "key": "day6", "label": "$bindings.day6" },
+              { "key": "streak", "label": "Streak" }
+            ]
+          },
+          "events": { "row-click": { "action": "agent-message", "message": "toggle habit row: {{value}}" } }
+        },
+        {
+          "type": "empty-state",
+          "props": { "title": "No habits yet", "description": "Click '+ New habit' above to start tracking." },
+          "visible": "$bindings.isEmpty"
+        }
+      ]
+    }
+  },
+  "updatedAt": 0
+}

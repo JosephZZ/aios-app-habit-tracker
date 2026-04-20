@@ -1,0 +1,5 @@
+[
+  { "id": "read", "name": "Read 20 minutes", "icon": "book", "color": "blue", "createdAt": "2026-04-21", "goalPerWeek": 7 },
+  { "id": "exercise", "name": "Move my body", "icon": "activity", "color": "green", "createdAt": "2026-04-21", "goalPerWeek": 5 },
+  { "id": "meditate", "name": "Meditate 10 minutes", "icon": "sun", "color": "purple", "createdAt": "2026-04-21", "goalPerWeek": 7 }
+]
